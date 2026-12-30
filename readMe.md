@@ -11,6 +11,7 @@ A minimalist, mobile-first task management PWA with hourly reminders and automat
 - Tasks survive browser refreshes and device restarts
 - Add, complete, and filter tasks by Active, Completed, or All
 - See exactly when tasks were marked complete
+- Export your tasks to a backup file, and import it to restore or move them to another device
 
 
 ### Try this Project: [TaskFlow](https://agunechemba.name.ng/to-do/)

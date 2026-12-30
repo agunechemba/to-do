@@ -46,6 +46,13 @@
                 <p>All caught up!</p>
                 <span>Add a task to get your day started.</span>
             </div>
+
+            <div class="backup-bar">
+                <button type="button" id="export-btn" class="backup-btn">Export backup</button>
+                <button type="button" id="import-btn" class="backup-btn">Import backup</button>
+                <input type="file" id="import-file" accept=".json,application/json" hidden>
+            </div>
+            <p id="backup-status" class="backup-status" role="status"></p>
         </main>
     </div>
 
@@ -60,6 +67,17 @@
         </div>
     </div>
 </div>
+    <div id="import-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="import-title">
+            <h3 id="import-title">Import backup</h3>
+            <p id="import-summary" class="import-summary"></p>
+            <div class="modal-actions">
+                <button type="button" id="import-cancel-btn" class="modal-btn cancel">Cancel</button>
+                <button type="button" id="import-replace-btn" class="modal-btn cancel">Replace</button>
+                <button type="button" id="import-merge-btn" class="modal-btn confirm">Merge</button>
+            </div>
+        </div>
+    </div>
     <script src="app.js"></script>
 </body>
 </html>

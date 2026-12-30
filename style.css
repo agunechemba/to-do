@@ -412,3 +412,43 @@ body {
     background: #2563eb; /* Matches TaskFlow primary blue */
     color: white;
 }
+
+/* --- Backup & Restore --- */
+.backup-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.backup-btn {
+    flex: 1;
+    padding: 10px;
+    font: 500 0.85rem 'Inter', sans-serif;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.backup-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+.backup-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.backup-status:not(:empty) {
+    margin-top: 10px;
+}
+
+.import-summary {
+    color: #4b5563;
+    margin: 16px 0 24px;
+}

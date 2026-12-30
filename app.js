@@ -301,6 +301,108 @@ document.addEventListener('DOMContentLoaded', () => {
     
     setInterval(checkAndNotify, 10000);
 
+    // --- Backup & Restore ---
+    const importFile = document.getElementById('import-file');
+    const importModal = document.getElementById('import-modal');
+    const backupStatus = document.getElementById('backup-status');
+    let pendingImport = null;
+
+    const showStatus = (message) => {
+        backupStatus.textContent = message;
+    };
+
+    const countLabel = (n) => `${n} task${n !== 1 ? 's' : ''}`;
+
+    document.getElementById('export-btn').addEventListener('click', () => {
+        const backup = {
+            app: 'TaskFlow',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            todos
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        link.href = url;
+        link.download = `taskflow-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showStatus(`Exported ${countLabel(todos.length)}. Check your downloads.`);
+    });
+
+    // Validate and clean a backup file; throws if it isn't usable
+    const parseBackup = (raw) => {
+        const data = JSON.parse(raw);
+        if (data?.app !== 'TaskFlow' || !Array.isArray(data.todos)) throw new Error('Not a backup');
+        const seen = new Set();
+        return data.todos.map(item => {
+            if (!item || typeof item.text !== 'string' || !item.text.trim() || !/^\d+$/.test(String(item.id))) {
+                throw new Error('Bad task');
+            }
+            const completed = item.completed === true;
+            const validDate = !Number.isNaN(Date.parse(item.completedAt));
+            return {
+                id: String(item.id),
+                text: item.text.trim(),
+                completed,
+                completedAt: completed && validDate ? item.completedAt : null
+            };
+        }).filter(item => !seen.has(item.id) && seen.add(item.id));
+    };
+
+    document.getElementById('import-btn').addEventListener('click', () => importFile.click());
+
+    importFile.addEventListener('change', async () => {
+        const file = importFile.files[0];
+        importFile.value = ''; // allows picking the same file again
+        if (!file) return;
+
+        try {
+            pendingImport = parseBackup(await file.text());
+        } catch {
+            showStatus("That file isn't a valid TaskFlow backup. Nothing was changed.");
+            return;
+        }
+
+        showStatus('');
+        document.getElementById('import-summary').textContent =
+            `This backup has ${countLabel(pendingImport.length)}. Merge adds the ones you don't have. Replace deletes your current ${countLabel(todos.length)} first.`;
+        importModal.style.display = 'flex';
+    });
+
+    const closeImport = () => {
+        importModal.style.display = 'none';
+        pendingImport = null;
+    };
+
+    const applyImport = (replace) => {
+        if (!pendingImport) return;
+        const existing = new Set(todos.map(todo => todo.id));
+        const added = replace ? pendingImport : pendingImport.filter(todo => !existing.has(todo.id));
+        const next = (replace ? added : [...todos, ...added]).slice()
+            .sort((a, b) => Number(b.id) - Number(a.id));
+
+        const previous = todos;
+        todos = next;
+        try {
+            saveToLocalStorage();
+            showStatus(replace ? `Restored ${countLabel(added.length)}.` : `Added ${countLabel(added.length)}.`);
+        } catch {
+            todos = previous;
+            showStatus("Couldn't save the backup: storage is full or blocked. Nothing was changed.");
+        }
+        renderTodos();
+        closeImport();
+    };
+
+    document.getElementById('import-merge-btn').addEventListener('click', () => applyImport(false));
+    document.getElementById('import-replace-btn').addEventListener('click', () => applyImport(true));
+    document.getElementById('import-cancel-btn').addEventListener('click', closeImport);
+
     // Initial Render
     renderTodos();
 });
