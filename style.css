@@ -51,7 +51,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.5;
@@ -251,7 +251,7 @@ body {
     flex-shrink: 0;
 }
 
-.checkbox-container i {
+.checkbox-container svg {
     width: 12px;
     height: 12px;
     color: white;
@@ -294,7 +294,7 @@ body {
     border-color: var(--success);
 }
 
-.todo-item.completed .checkbox-container i {
+.todo-item.completed .checkbox-container svg {
     display: block;
 }
 
@@ -425,7 +425,9 @@ body {
 .backup-btn {
     flex: 1;
     padding: 10px;
-    font: 500 0.85rem 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    font-family: inherit;
     color: var(--text-secondary);
     background: transparent;
     border: 1px solid var(--border-color);

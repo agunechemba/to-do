@@ -8,6 +8,7 @@ A minimalist, mobile-first task management PWA with hourly reminders and automat
 - Gentle notifications every hour (at :00) reminding you of incomplete tasks
 - Install as a standalone app on Android, iOS, and desktop
 - Adapts to your system's light/dark mode
+- Works completely offline after the first visit (no CDNs or external fonts)
 - Tasks survive browser refreshes and device restarts
 - Add, complete, and filter tasks by Active, Completed, or All
 - See exactly when tasks were marked complete

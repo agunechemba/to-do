@@ -4,19 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow // Professional To-Do</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#4f46e5">
 </head>
 <body>
 
     <div class="app-container">
         <header class="app-header">
             <div class="header-title">
-                <a href="https://agunechemba.name.ng/2026/05/27/To-Do.html" style="text-decoration: none;"> <h1>TaskFlow</h1> </a>
+                <a id="home-link" href="https://agunechemba.name.ng/2026/05/27/To-Do.html" style="text-decoration: none;"> <h1>TaskFlow</h1> </a>
                 <p id="date-display">Wednesday, May 27</p>
             </div>
             <div class="header-stats">
@@ -27,7 +26,7 @@
         <main class="app-main">
             <form id="todo-form" class="todo-form">
                 <div class="input-group">
-                    <i data-lucide="plus" class="input-icon"></i>
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
                     <input type="text" id="todo-input" placeholder="Add a new task..." required autocomplete="off" maxlength="100">
                 </div>
                 <button type="submit" class="btn-submit" aria-label="Add task">Add</button>
@@ -42,7 +41,7 @@
             <ul id="todo-list" class="todo-list"></ul>
 
             <div id="empty-state" class="empty-state">
-                <i data-lucide="clipboard-list" class="empty-icon"></i>
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
                 <p>All caught up!</p>
                 <span>Add a task to get your day started.</span>
             </div>

@@ -28,13 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const options = { weekday: 'long', month: 'short', day: 'numeric' };
     dateDisplay.textContent = new Date().toLocaleDateString('en-US', options);
 
-    // Lucide Icon Renderer
-    const initIcons = () => {
-        if (window.lucide) {
-            window.lucide.createIcons();
-        }
-    };
-
     // Save state to Local Storage
     const saveToLocalStorage = () => {
         localStorage.setItem('todos', JSON.stringify(todos));
@@ -123,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
             li.innerHTML = `
                 <div class="todo-item-content">
                     <div class="checkbox-container">
-                        <i data-lucide="check"></i>
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                     </div>
                     <div class="todo-text-wrapper">
                         <span class="todo-text"></span>
@@ -137,7 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
             todoList.appendChild(li);
         });
 
-        initIcons();
         updateUIState();
     };
 
@@ -274,8 +266,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const title = "TaskFlow Reminder";
                 const options = {
                     body: `It's ${hourString}! You have ${activeTasks} active task${activeTasks !== 1 ? 's' : ''} remaining to complete.`,
-                    icon: 'https://cdn-icons-png.flaticon.com/512/906/906334.png',
-                    badge: 'https://cdn-icons-png.flaticon.com/512/906/906334.png', 
+                    icon: 'icon-192.png',
+                    badge: 'icon-192.png', 
                     vibrate: [200, 100, 200] 
                 };
 
@@ -402,6 +394,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('import-merge-btn').addEventListener('click', () => applyImport(false));
     document.getElementById('import-replace-btn').addEventListener('click', () => applyImport(true));
     document.getElementById('import-cancel-btn').addEventListener('click', closeImport);
+
+    // Keep the title link from leading to an error page when offline
+    document.getElementById('home-link').addEventListener('click', (e) => {
+        if (!navigator.onLine) e.preventDefault();
+    });
 
     // Initial Render
     renderTodos();
